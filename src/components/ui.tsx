@@ -8,7 +8,7 @@ function cx(...parts: (string | false | null | undefined)[]) {
 type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "ok";
 
 const btnBase =
-  "inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[16px] px-4 text-[16px] font-extrabold transition-colors disabled:opacity-50";
+  "inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[16px] px-4 text-[16px] font-extrabold press disabled:opacity-50";
 const btnVariants: Record<ButtonVariant, string> = {
   primary: "bg-brand text-white hover:bg-brand-strong",
   secondary: "bg-blush text-brand-text hover:bg-blush-2",
@@ -89,8 +89,9 @@ export function ChipLink({ active, href, children }: { active?: boolean; href: s
     <Link
       href={href}
       scroll={false}
+      aria-current={active ? "true" : undefined}
       className={cx(
-        "inline-flex min-h-[40px] shrink-0 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 py-2 text-[14px] font-bold",
+        "press inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border-[1.5px] px-3.5 py-2 text-[14px] font-bold",
         active ? "border-brand bg-brand text-white" : "border-line-2 bg-card text-ink",
       )}
     >
@@ -110,7 +111,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 }
 
 export const inputClass =
-  "min-h-[48px] w-full rounded-field border-[1.5px] border-line-2 bg-white px-3.5 py-2.5 text-[15px] text-ink placeholder:text-[#B5A5AE] focus:border-brand focus:outline-none";
+  "min-h-[48px] w-full rounded-field border-[1.5px] border-line-2 bg-white px-3.5 py-2.5 text-[16px] text-ink placeholder:text-[#B5A5AE] focus:border-brand focus:outline-none";
 
 export function Input(props: ComponentProps<"input">) {
   return <input {...props} className={cx(inputClass, props.className)} />;

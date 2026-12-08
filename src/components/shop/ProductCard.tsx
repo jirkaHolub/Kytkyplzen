@@ -37,7 +37,7 @@ export function ProductCard({ p, wide }: { p: ProductWithDetails; wide?: boolean
   return (
     <Link
       href={productHref(p)}
-      className={cx("relative flex flex-col overflow-hidden rounded-card border border-line bg-card", soldOut && "opacity-80")}
+      className={cx("press relative flex flex-col overflow-hidden rounded-card border border-line bg-card hover:border-line-2 hover:shadow-[0_10px_24px_-16px_rgba(43,30,39,.45)]", soldOut && "opacity-80")}
     >
       {a.badge === "last_one" && (
         <span className="absolute left-2.5 top-2.5 z-[1] rounded-full bg-white px-2.5 py-1 text-[11px] font-extrabold text-warn shadow">
@@ -51,14 +51,14 @@ export function ProductCard({ p, wide }: { p: ProductWithDetails; wide?: boolean
       )}
       <div className={cx("relative overflow-hidden bg-blush", wide ? "aspect-[4/3]" : "aspect-[4/5]", soldOut && "grayscale-[.6]")}>
         {img ? (
-          <Image src={img.url} alt={img.alt ?? p.name} fill sizes="(max-width: 640px) 50vw, 300px" className="object-cover" />
+          <Image src={img.url} alt={img.alt ?? p.name} fill sizes="(max-width: 640px) 50vw, 300px" className="photo object-cover" />
         ) : (
           <div className="grid h-full place-items-center font-hand text-[26px] text-brand-text">{p.type === "addon" ? "doplněk" : "kytice"}</div>
         )}
       </div>
       <div className="flex flex-col gap-0.5 px-3 pb-3 pt-2.5">
         <span className="text-[14px] font-extrabold">{p.name}</span>
-        <span className="text-[16px] font-extrabold text-brand-text">{priceLabel(p)}</span>
+        <span className="nums text-[16px] font-extrabold text-brand-text">{priceLabel(p)}</span>
         <span className="text-[12px] text-muted">{metaLabel(p)}</span>
       </div>
     </Link>

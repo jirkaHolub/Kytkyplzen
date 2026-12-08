@@ -40,7 +40,7 @@ export default async function HomePage(props: PageProps<"/">) {
 
       {infoStrip && (
         <div className="mx-4 mb-1 mt-1.5 flex items-center gap-3 rounded-card bg-blush px-3.5 py-3 text-[14px]">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white">🚕</div>
+          <div aria-hidden="true" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white">🚕</div>
           <div>{infoStrip}</div>
         </div>
       )}
@@ -53,7 +53,7 @@ export default async function HomePage(props: PageProps<"/">) {
           Dnešní nabídka se teprve připravuje. Napište nám na Instagram nebo zavolejte, uvážeme kytici na míru.
         </p>
       ) : (
-        <div className="grid grid-cols-2 gap-3 px-4 py-1.5">
+        <div className="rise grid grid-cols-2 gap-3 px-4 py-1.5">
           {ready.map((p) => (
             <ProductCard key={p.id} p={p} />
           ))}
@@ -63,15 +63,15 @@ export default async function HomePage(props: PageProps<"/">) {
       {tiers.length > 0 && (
         <>
           <SectionTitle hand="my to uvážeme">Nechám to na floristce</SectionTitle>
-          <div className="no-scrollbar flex gap-2.5 overflow-x-auto px-4 pb-1 pt-1.5">
+          <div className="no-scrollbar snap-row flex gap-2.5 overflow-x-auto px-4 pb-1 pt-1.5">
             {tiers.map((t) => (
               <Link
                 key={t.id}
                 href={`/kytice/${t.slug}`}
-                className="flex min-h-[120px] w-[150px] shrink-0 flex-col gap-1 rounded-card border-[1.5px] border-dashed border-line-2 bg-gradient-to-br from-blush to-white p-3.5"
+                className="press flex min-h-[120px] w-[150px] shrink-0 flex-col gap-1 rounded-card border-[1.5px] border-dashed border-line-2 bg-gradient-to-br from-blush to-white p-3.5 hover:border-brand"
               >
                 <span className="font-hand text-[22px] text-brand-text">{t.name.replace(/^Kytice na míru,? ?/i, "") || "Kytice"}</span>
-                <span className="text-[20px] font-extrabold">{t.customMinCents ? `od ${formatCzk(t.customMinCents)}` : formatCzk(t.priceCents)}</span>
+                <span className="nums text-[20px] font-extrabold">{t.customMinCents ? `od ${formatCzk(t.customMinCents)}` : formatCzk(t.priceCents)}</span>
                 <span className="text-[12px] text-muted">{t.description?.split(".")[0]}</span>
               </Link>
             ))}
@@ -106,12 +106,12 @@ export default async function HomePage(props: PageProps<"/">) {
       {addons.length > 0 && (
         <>
           <SectionTitle action={<Link href="/doplnky" className="text-[14px] font-bold text-brand-text">Vše</Link>}>Doplňky ke kytici</SectionTitle>
-          <div className="no-scrollbar flex gap-2.5 overflow-x-auto px-4 pb-2 pt-1.5">
+          <div className="no-scrollbar snap-row flex gap-2.5 overflow-x-auto px-4 pb-2 pt-1.5">
             {addons.map((a) => (
-              <Link key={a.id} href={`/doplnky/${a.slug}`} className="flex w-[118px] shrink-0 flex-col gap-1 rounded-field border-[1.5px] border-line-2 bg-white p-2.5 text-[12px] font-bold">
-                <span className="text-[26px]">{a.name.toLowerCase().includes("medv") ? "🧸" : a.name.toLowerCase().includes("váz") ? "🏺" : "🍫"}</span>
+              <Link key={a.id} href={`/doplnky/${a.slug}`} className="press flex w-[118px] shrink-0 flex-col gap-1 rounded-field border-[1.5px] border-line-2 bg-white p-2.5 text-[12px] font-bold hover:bg-blush">
+                <span aria-hidden="true" className="text-[26px]">{a.name.toLowerCase().includes("medv") ? "🧸" : a.name.toLowerCase().includes("váz") ? "🏺" : "🍫"}</span>
                 {a.name}
-                <span className="font-extrabold text-brand-text">{formatCzk(a.priceCents)}</span>
+                <span className="nums font-extrabold text-brand-text">{formatCzk(a.priceCents)}</span>
               </Link>
             ))}
           </div>
